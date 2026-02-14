@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For You 🤍</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{
+  margin:0;
+  min-height:100vh;
+  background:linear-gradient(135deg,#ffe6ea,#fff);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  font-family:'Segoe UI',sans-serif;
+}
+
+.card{
+  background:#fff;
+  padding:30px 22px;
+  border-radius:25px;
+  text-align:center;
+  box-shadow:0 20px 40px rgba(0,0,0,.15);
+  max-width:330px;
+  width:100%;
+}
+
+h1{
+  color:#e63946;
+}
+
+p{
+  color:#444;
+  line-height:1.6;
+  font-size:16px;
+}
+
+.buttons{
+  margin-top:20px;
+}
+
+button{
+  padding:10px 22px;
+  border:none;
+  border-radius:30px;
+  font-size:15px;
+  cursor:pointer;
+  margin:6px;
+}
+
+.yes{
+  background:#e63946;
+  color:#fff;
+}
+
+.no{
+  background:#ddd;
+  color:#555;
+}
+
+/* hidden by default */
+#response{
+  display:none;
+  margin-top:22px;
+  font-weight:600;
+  color:#e63946;
+}
+
+/* full photo */
+#photo{
+  display:none;
+  width:100%;
+  max-width:260px;
+  height:auto;
+  border-radius:18px;
+  margin:18px auto 0;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+  <h1>I’m Sorry 🤍</h1>
+
+  <p>
+    I know I made a mistake,<br>
+    and I truly regret it.<br><br>
+    Hurting you was never my intention.<br>
+    Please forgive me 🥺
+  </p>
+
+  <div class="buttons">
+    <button class="yes" onclick="yesClick()">YES 💖</button>
+    <button class="no" onclick="noClick()">NO 😔</button>
+  </div>
+
+  <p id="response"></p>
+
+  <img id="photo" src="her-photo.jpg" alt="Photo">
+</div>
+
+<script>
+function yesClick(){
+  var msg = document.getElementById("response");
+  msg.style.display = "block";
+  msg.innerHTML =
+    "Thank you for forgiving me 🤍<br><br>" +
+    "This Valentine’s Day 💖<br>" +
+    "I just want one chance to make you smile,<br>" +
+    "hold your hand and love you a little more 🌹";
+
+  document.getElementById("photo").style.display = "block";
+
+  setTimeout(function(){
+    window.location.href = "instagram://user?username=J.grwl_";
+  }, 1500);
+}
+
+function noClick(){
+  var msg = document.getElementById("response");
+  msg.style.display = "block";
+  msg.innerHTML =
+    "It’s okay… I understand 😔<br>" +
+    "I’ll wait and keep trying to be better 🤍";
+}
+</script>
+
+</body>
+</html>
